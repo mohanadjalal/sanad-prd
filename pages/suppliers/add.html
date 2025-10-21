@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إضافة مورد - سند</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body>
+  <div id="header-container"></div>
+  <main role="main">
+    <div class="container-fluid">
+      <div class="action-bar">
+        <h1 class="action-bar-title" data-en="Add Supplier" data-ar="إضافة مورد">إضافة مورد</h1>
+        <a href="index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>رجوع</a>
+      </div>
+
+      <div class="card-section">
+        <form id="supplierForm">
+          <div class="form-grid">
+            <div>
+              <label for="name" class="form-label required" data-en="Supplier Name" data-ar="اسم المورد">اسم المورد</label>
+              <input type="text" class="form-control" id="name" required>
+              <div class="invalid-feedback">الرجاء إدخال اسم المورد</div>
+            </div>
+            <div>
+              <label for="phone" class="form-label" data-en="Phone" data-ar="رقم الهاتف">رقم الهاتف</label>
+              <input type="tel" class="form-control" id="phone">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="notes" class="form-label" data-en="Notes" data-ar="ملاحظات">ملاحظات</label>
+            <textarea class="form-control" id="notes" rows="3"></textarea>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save me-2"></i>حفظ</button>
+            <a href="index.html" class="btn btn-secondary">إلغاء</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <div id="footer-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    document.getElementById('supplierForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('نجح', 'تم إضافة المورد بنجاح', 'success');
+      setTimeout(() => window.location.href = 'index.html', 1000);
+    });
+  </script>
+</body>
+</html>

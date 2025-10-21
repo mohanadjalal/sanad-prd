@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات - سند</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body>
+  <div id="header-container"></div>
+  <main role="main">
+    <div class="container-fluid">
+      <div class="action-bar">
+        <h1 class="action-bar-title" data-en="Settings" data-ar="الإعدادات">الإعدادات</h1>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="card-section">
+            <h5 class="card-section-title" data-en="Profile Settings" data-ar="إعدادات الحساب">إعدادات الحساب</h5>
+            <form id="profileForm">
+              <div class="mb-3">
+                <label class="form-label" data-en="Username" data-ar="اسم المستخدم">اسم المستخدم</label>
+                <input type="text" class="form-control" id="username" value="admin" readonly>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" data-en="Email" data-ar="البريد الإلكتروني">البريد الإلكتروني</label>
+                <input type="email" class="form-control" id="email" value="admin@sanad.com">
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save me-2"></i>
+                <span data-en="Save Changes" data-ar="حفظ التغييرات">حفظ التغييرات</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="card-section">
+            <h5 class="card-section-title" data-en="Change Password" data-ar="تغيير كلمة المرور">تغيير كلمة المرور</h5>
+            <form id="passwordForm">
+              <div class="mb-3">
+                <label class="form-label" data-en="Current Password" data-ar="كلمة المرور الحالية">كلمة المرور الحالية</label>
+                <input type="password" class="form-control" id="currentPassword">
+              </div>
+              <div class="mb-3">
+                <label class="form-label" data-en="New Password" data-ar="كلمة المرور الجديدة">كلمة المرور الجديدة</label>
+                <input type="password" class="form-control" id="newPassword">
+              </div>
+              <div class="mb-3">
+                <label class="form-label" data-en="Confirm Password" data-ar="تأكيد كلمة المرور">تأكيد كلمة المرور</label>
+                <input type="password" class="form-control" id="confirmPassword">
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-key me-2"></i>
+                <span data-en="Update Password" data-ar="تحديث كلمة المرور">تحديث كلمة المرور</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card-section">
+            <h5 class="card-section-title" data-en="Appearance" data-ar="المظهر">المظهر</h5>
+            
+            <div class="mb-4">
+              <label class="form-label" data-en="Theme" data-ar="السمة">السمة</label>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="themeToggle">
+                <label class="form-check-label" for="themeToggle">
+                  <span data-en="Dark Mode" data-ar="الوضع الداكن">الوضع الداكن</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label" data-en="Language" data-ar="اللغة">اللغة</label>
+              <select class="form-select" id="languageSelect">
+                <option value="ar" data-en="Arabic" data-ar="العربية">العربية</option>
+                <option value="en" data-en="English" data-ar="الإنجليزية">الإنجليزية</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label" data-en="Text Direction" data-ar="اتجاه النص">اتجاه النص</label>
+              <select class="form-select" id="directionSelect">
+                <option value="rtl" data-en="Right to Left (RTL)" data-ar="من اليمين لليسار">من اليمين لليسار</option>
+                <option value="ltr" data-en="Left to Right (LTR)" data-ar="من اليسار لليمين">من اليسار لليمين</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-section">
+            <h5 class="card-section-title text-danger" data-en="Danger Zone" data-ar="منطقة الخطر">منطقة الخطر</h5>
+            <p class="text-muted" data-en="Irreversible actions" data-ar="إجراءات لا يمكن التراجع عنها">إجراءات لا يمكن التراجع عنها</p>
+            <button class="btn btn-outline-danger" id="logoutBtn">
+              <i class="bi bi-box-arrow-right me-2"></i>
+              <span data-en="Logout" data-ar="تسجيل الخروج">تسجيل الخروج</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('نجح', 'تم تحديث الملف الشخصي بنجاح', 'success');
+    });
+
+    document.getElementById('passwordForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newPass = document.getElementById('newPassword').value;
+      const confirmPass = document.getElementById('confirmPassword').value;
+      if (newPass !== confirmPass) {
+        showToast('خطأ', 'كلمات المرور غير متطابقة', 'error');
+        return;
+      }
+      showToast('نجح', 'تم تحديث كلمة المرور بنجاح', 'success');
+    });
+
+    document.getElementById('languageSelect').addEventListener('change', (e) => {
+      App.currentLang = e.target.value;
+      App.currentDir = e.target.value === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('lang', App.currentLang);
+      document.documentElement.setAttribute('dir', App.currentDir);
+      savePreferences();
+      updateLanguage();
+      showToast('نجح', 'تم تغيير اللغة', 'success');
+    });
+
+    document.getElementById('directionSelect').addEventListener('change', (e) => {
+      App.currentDir = e.target.value;
+      document.documentElement.setAttribute('dir', App.currentDir);
+      savePreferences();
+      showToast('نجح', 'تم تغيير اتجاه النص', 'success');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('sanad_logged_in');
+      localStorage.removeItem('sanad_username');
+      window.location.href = '../../auth/login.html';
+    });
+
+    document.getElementById('languageSelect').value = App.currentLang;
+    document.getElementById('directionSelect').value = App.currentDir;
+  </script>
+</body>
+</html>

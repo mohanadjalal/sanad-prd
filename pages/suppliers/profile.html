@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملف المورد - سند</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body>
+  <div id="header-container"></div>
+  <main role="main">
+    <div class="container-fluid">
+      <div class="action-bar">
+        <h1 class="action-bar-title" id="supplierName">ملف المورد</h1>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-primary" id="editBtn"><i class="bi bi-pencil me-2"></i>تعديل</button>
+          <a href="index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>رجوع</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4"><div class="card-section"><h5>معلومات المورد</h5><div id="supplierInfo"></div></div></div>
+        <div class="col-md-8"><div class="card-section"><h5>سجل المشتريات</h5><div id="purchaseHistory"></div></div></div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    async function init() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = urlParams.get('id');
+      const data = await loadSampleData('sample.json');
+      const supplier = data.suppliers.find(s => s.id == id);
+      if (supplier) {
+        document.getElementById('supplierName').textContent = supplier.name;
+        document.getElementById('editBtn').onclick = () => window.location.href = 'edit.html?id=' + id;
+        document.getElementById('supplierInfo').innerHTML = '<p><strong>الهاتف:</strong> ' + supplier.phone + '</p><p><strong>إجمالي المشتريات:</strong> ' + formatCurrency(supplier.total_purchases) + ' ر.س</p><p><strong>المدفوع:</strong> ' + formatCurrency(supplier.total_paid) + ' ر.س</p><p><strong>الرصيد المستحق:</strong> <span class="text-danger">' + formatCurrency(supplier.outstanding_balance) + ' ر.س</span></p>';
+        const purchases = data.purchases.filter(p => p.supplier_id == id);
+        document.getElementById('purchaseHistory').innerHTML = '<table class="table table-sm"><thead><tr><th>التاريخ</th><th>النوع</th><th>المبلغ</th></tr></thead><tbody>' + purchases.map(p => '<tr><td>' + p.date + '</td><td>' + p.type_ar + '</td><td>' + formatCurrency(p.total_price) + ' ر.س</td></tr>').join('') + '</tbody></table>';
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

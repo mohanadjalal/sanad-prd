@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sanad - Butcher Shop Financial Management System - Login">
+  <meta name="keywords" content="butcher, financial management, accounting, sanad">
+  <meta name="author" content="Sanad">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Sanad - Login">
+  <meta property="og:description" content="Butcher Shop Financial Management System">
+  <meta property="og:type" content="website">
+
+  <title data-en="Login - Sanad" data-ar="تسجيل الدخول - سند">تسجيل الدخول - سند</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+<body>
+  <!-- Skip to main content for accessibility -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- Main Content -->
+  <main id="main-content" role="main">
+    <div class="auth-container">
+      <div class="auth-card">
+        <!-- Logo -->
+        <div class="auth-logo">
+          <i class="bi bi-shop"></i>
+        </div>
+
+        <!-- Title -->
+        <h1 class="auth-title" data-en="Welcome to Sanad" data-ar="مرحباً بك في سند">مرحباً بك في سند</h1>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <!-- Username -->
+          <div class="mb-4">
+            <label for="username" class="form-label required" data-en="Username" data-ar="اسم المستخدم">اسم المستخدم</label>
+            <input
+              type="text"
+              class="form-control"
+              id="username"
+              name="username"
+              data-en="Enter your username"
+              data-ar="أدخل اسم المستخدم"
+              placeholder="أدخل اسم المستخدم"
+              required
+              autocomplete="username"
+              aria-required="true"
+            >
+            <div class="invalid-feedback" data-en="Please enter your username" data-ar="الرجاء إدخال اسم المستخدم">
+              الرجاء إدخال اسم المستخدم
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-4">
+            <label for="password" class="form-label required" data-en="Password" data-ar="كلمة المرور">كلمة المرور</label>
+            <div class="input-group">
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                data-en="Enter your password"
+                data-ar="أدخل كلمة المرور"
+                placeholder="أدخل كلمة المرور"
+                required
+                autocomplete="current-password"
+                aria-required="true"
+              >
+              <button class="btn btn-outline-secondary" type="button" id="togglePassword" aria-label="Toggle password visibility">
+                <i class="bi bi-eye" id="togglePasswordIcon"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback" data-en="Please enter your password" data-ar="الرجاء إدخال كلمة المرور">
+              الرجاء إدخال كلمة المرور
+            </div>
+          </div>
+
+          <!-- Remember Me -->
+          <div class="mb-4 form-check">
+            <input type="checkbox" class="form-check-input" id="rememberMe">
+            <label class="form-check-label" for="rememberMe" data-en="Remember me" data-ar="تذكرني">
+              تذكرني
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary btn-lg w-100 mb-3" data-en="Login" data-ar="تسجيل الدخول">
+            <i class="bi bi-box-arrow-in-right me-2"></i>
+            <span>تسجيل الدخول</span>
+          </button>
+
+          <!-- Links -->
+          <div class="text-center">
+            <a href="forgot-password.html" class="text-decoration-none" data-en="Forgot password?" data-ar="نسيت كلمة المرور؟">
+              نسيت كلمة المرور؟
+            </a>
+          </div>
+
+          <hr class="my-4">
+
+          <div class="text-center">
+            <span class="text-muted" data-en="Don't have an account?" data-ar="ليس لديك حساب؟">ليس لديك حساب؟</span>
+            <a href="register.html" class="text-decoration-none ms-2" data-en="Register" data-ar="سجل الآن">سجل الآن</a>
+          </div>
+        </form>
+
+        <!-- Language Toggle (Centered) -->
+        <div class="text-center mt-4">
+          <button id="langToggle" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Toggle Language">
+            <i class="bi bi-translate me-1"></i>
+            <span id="currentLang" data-en="English" data-ar="العربية">العربية</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom App JS -->
+  <script src="../assets/js/app.js"></script>
+
+  <!-- Login Page Script -->
+  <script>
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('password');
+      const icon = document.getElementById('togglePasswordIcon');
+
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('bi-eye');
+        icon.classList.add('bi-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('bi-eye-slash');
+        icon.classList.add('bi-eye');
+      }
+    });
+
+    // Login form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Clear previous validation
+      this.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+      this.querySelectorAll('.is-valid').forEach(el => el.classList.remove('is-valid'));
+
+      // Get form values
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      let isValid = true;
+
+      // Validate username
+      if (!username) {
+        document.getElementById('username').classList.add('is-invalid');
+        isValid = false;
+      } else {
+        document.getElementById('username').classList.add('is-valid');
+      }
+
+      // Validate password
+      if (!password) {
+        document.getElementById('password').classList.add('is-invalid');
+        isValid = false;
+      } else {
+        document.getElementById('password').classList.add('is-valid');
+      }
+
+      if (isValid) {
+        // For demo purposes, accept any username/password
+        // In production, this would make an API call to authenticate
+        console.log('Login attempt:', { username, password });
+
+        // Simulate API call
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Loading...';
+
+        setTimeout(() => {
+          // Store login state (for demo)
+          localStorage.setItem('sanad_logged_in', 'true');
+          localStorage.setItem('sanad_username', username);
+
+          // Redirect to dashboard
+          window.location.href = '../index.html';
+        }, 1000);
+      }
+    });
+
+    // Check if already logged in
+    if (localStorage.getItem('sanad_logged_in') === 'true') {
+      window.location.href = '../index.html';
+    }
+  </script>
+</body>
+</html>

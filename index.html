@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sanad - Butcher Shop Financial Management System Dashboard">
+  <title data-en="Dashboard - Sanad" data-ar="لوحة التحكم - سند">لوحة التحكم - سند</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- Header -->
+  <div id="header-container"></div>
+
+  <!-- Main Content -->
+  <main id="main-content" role="main">
+    <div class="container-fluid">
+      <!-- Page Header -->
+      <div class="action-bar mb-4">
+        <h1 class="action-bar-title" data-en="Financial Dashboard" data-ar="لوحة التحكم المالية">لوحة التحكم المالية</h1>
+        <div class="d-flex gap-2">
+          <select id="reportType" class="form-select" style="width: auto;">
+            <option value="monthly" data-en="Monthly Report" data-ar="تقرير شهري">تقرير شهري</option>
+            <option value="daily" data-en="Daily Report" data-ar="تقرير يومي">تقرير يومي</option>
+          </select>
+          <input type="month" id="monthSelector" class="form-control" style="width: auto;" value="2025-10">
+          <input type="date" id="dateSelector" class="form-control d-none" style="width: auto;" value="2025-10-15">
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="stats-grid mb-4">
+        <div class="summary-card">
+          <div class="summary-card-value" id="totalExpenses">0.00 ر.س</div>
+          <div class="summary-card-label" data-en="Total Expenses" data-ar="إجمالي المصروفات">إجمالي المصروفات</div>
+        </div>
+        <div class="summary-card success">
+          <div class="summary-card-value" id="totalSales">0.00 ر.س</div>
+          <div class="summary-card-label" data-en="Total Sales" data-ar="إجمالي المبيعات">إجمالي المبيعات</div>
+        </div>
+        <div class="summary-card" id="profitCard">
+          <div class="summary-card-value" id="netProfit">0.00 ر.س</div>
+          <div class="summary-card-label" data-en="Net Profit" data-ar="صافي الربح">صافي الربح</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all" type="button" role="tab">
+            <span data-en="All Expenses" data-ar="جميع المصروفات">جميع المصروفات</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="sheep-tab" data-bs-toggle="tab" data-bs-target="#sheep" type="button" role="tab">
+            <span data-en="Sheep" data-ar="أغنام">أغنام</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="calves-tab" data-bs-toggle="tab" data-bs-target="#calves" type="button" role="tab">
+            <span data-en="Calves" data-ar="عجول">عجول</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="turkey-tab" data-bs-toggle="tab" data-bs-target="#turkey" type="button" role="tab">
+            <span data-en="Turkey" data-ar="ديك رومي">ديك رومي</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="shop-tab" data-bs-toggle="tab" data-bs-target="#shop" type="button" role="tab">
+            <span data-en="Shop Needs" data-ar="احتياجات المحل">احتياجات المحل</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="goods-tab" data-bs-toggle="tab" data-bs-target="#goods" type="button" role="tab">
+            <span data-en="Goods" data-ar="بضائع">بضائع</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="sales-tab" data-bs-toggle="tab" data-bs-target="#sales" type="button" role="tab">
+            <span data-en="Sales" data-ar="المبيعات">المبيعات</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="all" role="tabpanel">
+          <div class="table-responsive-wrap">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th data-en="Date" data-ar="التاريخ">التاريخ</th>
+                  <th data-en="Type" data-ar="النوع">النوع</th>
+                  <th data-en="Supplier" data-ar="المورد">المورد</th>
+                  <th data-en="Amount" data-ar="المبلغ">المبلغ</th>
+                </tr>
+              </thead>
+              <tbody id="allExpensesTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="sheep" role="tabpanel">
+          <div id="sheepTable"></div>
+        </div>
+        <div class="tab-pane fade" id="calves" role="tabpanel">
+          <div id="calvesTable"></div>
+        </div>
+        <div class="tab-pane fade" id="turkey" role="tabpanel">
+          <div id="turkeyTable"></div>
+        </div>
+        <div class="tab-pane fade" id="shop" role="tabpanel">
+          <div id="shopTable"></div>
+        </div>
+        <div class="tab-pane fade" id="goods" role="tabpanel">
+          <div id="goodsTable"></div>
+        </div>
+        <div class="tab-pane fade" id="sales" role="tabpanel">
+          <div id="salesTable"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    let sampleData = null;
+
+    async function init() {
+      sampleData = await loadSampleData('sample.json');
+      if (sampleData) {
+        renderDashboard();
+      }
+    }
+
+    function renderDashboard() {
+      const reportType = document.getElementById('reportType').value;
+      const purchases = sampleData.purchases;
+      const sales = sampleData.sales;
+
+      // Calculate totals
+      const totalExpenses = purchases.reduce((sum, p) => sum + p.total_price, 0);
+      const totalSales = sales.reduce((sum, s) => sum + s.amount, 0);
+      const netProfit = totalSales - totalExpenses;
+
+      // Update summary
+      document.getElementById('totalExpenses').textContent = formatCurrency(totalExpenses) + ' ر.س';
+      document.getElementById('totalSales').textContent = formatCurrency(totalSales) + ' ر.س';
+      document.getElementById('netProfit').textContent = formatCurrency(netProfit) + ' ر.س';
+
+      const profitCard = document.getElementById('profitCard');
+      profitCard.className = netProfit >= 0 ? 'summary-card success' : 'summary-card danger';
+
+      // Render tables
+      renderAllExpenses(purchases);
+      renderSales(sales);
+    }
+
+    function renderAllExpenses(purchases) {
+      const tbody = document.getElementById('allExpensesTable');
+      tbody.innerHTML = purchases.map(p => `
+        <tr>
+          <td>${formatDateShort(p.date)}</td>
+          <td>${p.type_ar || p.type}</td>
+          <td>${p.supplier_name || '-'}</td>
+          <td>${formatCurrency(p.total_price)} ر.س</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderSales(sales) {
+      const container = document.getElementById('salesTable');
+      container.innerHTML = `
+        <div class="table-responsive-wrap">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>المبلغ</th>
+                <th>ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sales.map(s => `
+                <tr>
+                  <td>${formatDateShort(s.date)}</td>
+                  <td>${formatCurrency(s.amount)} ر.س</td>
+                  <td>${s.notes || '-'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    document.getElementById('reportType').addEventListener('change', function() {
+      if (this.value === 'monthly') {
+        document.getElementById('monthSelector').classList.remove('d-none');
+        document.getElementById('dateSelector').classList.add('d-none');
+      } else {
+        document.getElementById('monthSelector').classList.add('d-none');
+        document.getElementById('dateSelector').classList.remove('d-none');
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

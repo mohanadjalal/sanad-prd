@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-en="Suppliers - Sanad" data-ar="الموردين - سند">الموردين - سند</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body>
+  <div id="header-container"></div>
+  <main id="main-content" role="main">
+    <div class="container-fluid">
+      <div class="action-bar">
+        <h1 class="action-bar-title" data-en="Suppliers" data-ar="الموردين">الموردين</h1>
+        <a href="add.html" class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i><span data-en="Add Supplier" data-ar="إضافة مورد">إضافة مورد</span></a>
+      </div>
+
+      <div class="filter-bar">
+        <div class="form-group">
+          <input type="text" id="searchInput" class="form-control" placeholder="بحث عن مورد..." data-ar="بحث عن مورد..." data-en="Search supplier...">
+        </div>
+      </div>
+
+      <div class="table-responsive-wrap">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th data-en="Name" data-ar="الاسم">الاسم</th>
+              <th data-en="Phone" data-ar="الهاتف">الهاتف</th>
+              <th data-en="Balance" data-ar="الرصيد">الرصيد</th>
+              <th data-en="Actions" data-ar="الإجراءات">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="suppliersTable"></tbody>
+        </table>
+      </div>
+      <div id="pagination"></div>
+    </div>
+  </main>
+  <div id="footer-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    let pagination = null;
+    async function init() {
+      const data = await loadSampleData('sample.json');
+      if (data) {
+        pagination = new TablePagination('suppliers', data.suppliers, renderSuppliers, 20);
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          pagination.filter(e.target.value, ['name', 'phone']);
+        });
+      }
+    }
+
+    function renderSuppliers(suppliers) {
+      const tbody = document.getElementById('suppliersTable');
+      tbody.innerHTML = suppliers.map(s => `
+        <tr>
+          <td><a href="profile.html?id=${s.id}">${s.name}</a></td>
+          <td>${s.phone}</td>
+          <td class="${s.outstanding_balance > 0 ? 'text-danger' : 'text-success'}">${formatCurrency(s.outstanding_balance)} ر.س</td>
+          <td>
+            <a href="profile.html?id=${s.id}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+            <a href="edit.html?id=${s.id}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          </td>
+        </tr>
+      `).join('');
+    }
+    init();
+  </script>
+</body>
+</html>
